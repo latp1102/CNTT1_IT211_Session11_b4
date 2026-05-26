@@ -1,0 +1,32 @@
+1.Tại sao một dự án có thể đạt Line Coverage cao (90%) nhưng vẫn tiềm ẩn nhiều bug logic
+Line Coverage là chỉ số đo lường tỷ lệ các dòng mã nguồn đã được thực thi ít nhất một lần khi chạy bộ kiểm thử
+
+2.Phân biệt Line Coverage và Branch Coverage
+Tiêu chí |         |Line Coverage	                | Branch Coverage
+Mục đích |	       |Đo số dòng code được thực thi	| Đo số nhánh logic được thực thi
+Đối tượng đo|	   |Dòng lệnh	                    | Điều kiện, nhánh rẽ
+If/Else|	       |Chỉ cần dòng được chạy	        | Phải chạy cả nhánh True và False
+Switch|	           |Không đảm bảo mọi case được test| Yêu cầu test tất cả case
+Try/Catch|	       |Có thể bỏ sót catch block	    | Phải test cả try và catch
+Khả năng phát hiện lỗi logic|	 |Thấp hơn	        | Cao hơn
+Mức độ phản ánh chất lượng test| |Trung bình	    | Cao
+
+3.Branch Coverage lại quan trọng hơn để tìm ra các lỗi logic tiềm ẩn trong các tình huống như đã nêu
+Branch Coverage tập trung vào việc đảm bảo mọi hướng đi logic của chương trình đều được kiểm tra
+
+if - else
+public String getOrderStatus(double totalAmount){
+    if(totalAmount >= 1000000){
+        return "VIP";
+    }else{
+        return "NORMAL";
+    }
+}
+try - catch
+public Product getProduct(String id){
+    try{
+        return repository.findById(id);
+    }catch(Exception ex){
+        return null;
+    }
+}
